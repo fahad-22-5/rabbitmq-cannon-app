@@ -1,0 +1,281 @@
+.qv-root {
+  width: 100vw;
+  height: 100vh;
+  background: radial-gradient(circle at top, #020617 0%, #020617 40%, #000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* main horizontal layout */
+.qv-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 80px;
+}
+
+/* ---------- Cannon ---------- */
+
+.qv-cannon-wrapper {
+  width: 160px;
+  height: 160px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qv-cannon-shadow {
+  position: absolute;
+  bottom: 30px;
+  width: 90px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(15, 23, 42, 0.8), transparent 70%);
+  filter: blur(4px);
+}
+
+.qv-cannon {
+  width: 120px;
+  height: 60px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #020617 0%, #0f172a 40%, #1f2937 100%);
+  box-shadow: 0 0 20px rgba(15, 23, 42, 0.9);
+  position: relative;
+  cursor: pointer;
+  transform-origin: center center;
+  transform: rotate(0deg);              /* was -10deg */
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+}
+
+.qv-cannon:hover {
+  transform: rotate(0deg) translateY(-2px); /* directly facing queue */
+  box-shadow: 0 0 24px rgba(56, 189, 248, 0.5);
+}
+
+.qv-cannon:active {
+  transform: rotate(0deg) translateY(2px) scale(0.97);
+  box-shadow: 0 0 14px rgba(15, 23, 42, 0.7);
+}
+
+.qv-cannon-mouth {
+  position: absolute;
+  right: -26px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #020617 30%, #0b1220 80%);
+  box-shadow: 0 0 12px rgba(148, 163, 184, 0.7) inset;
+}
+
+.qv-cannon-base {
+  position: absolute;
+  bottom: -22px;
+  height: 16px;
+  border-radius: 999px;
+  background: #020617;
+  box-shadow: 0 0 10px rgba(15, 23, 42, 0.8);
+}
+
+.qv-cannon-base-left {
+  left: 12px;
+  width: 48px;
+}
+
+.qv-cannon-base-right {
+  right: 10px;
+  width: 30px;
+}
+
+/* ---------- Queue rails (open sides) ---------- */
+
+.qv-queue-wrapper {
+  width: 640px;          /* was ~520px */
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qv-queue-rails {
+  width: 100%;
+  max-width: 600px;      /* was ~480px */
+  height: 110px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.qv-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    to right,
+    transparent 0%,
+    #64748b 20%,
+    #94a3b8 50%,
+    #64748b 80%,
+    transparent 100%
+  );
+  opacity: 0.9;
+}
+
+.qv-rail-top {
+  top: 30%;
+}
+
+.qv-rail-bottom {
+  bottom: 30%;
+}
+
+.qv-queue-balls {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+
+
+
+/* ---------- Balls ---------- */
+
+.qv-ball {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+/* balls entering queue: slightly bigger slide in */
+.qv-ball-queue {
+  position: absolute;
+  top: 50%;
+  margin-top: -20px; /* half of ball height (40px) */
+  border: 1px solid #cbd5f5;
+  box-shadow: 0 0 12px rgba(148, 163, 184, 0.7);
+  animation: qv-slide-in 0.35s ease-out;
+  transition: right 0.25s ease; /* smooth move as queue shifts */
+}
+
+
+.qv-cannons-column {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.qv-cannon-gray {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 40%, #374151 100%);
+}
+
+
+
+/* balls leaving queue: slide further to the right + fade */
+.qv-ball-queue-exiting {
+  animation: qv-exit-right 1.2s ease-in forwards;
+}
+
+/* processed balls: drop with gravity + bounce */
+.qv-ball-processed {
+  box-shadow: 0 0 14px rgba(15, 23, 42, 0.9);
+  animation: qv-drop-bounce 0.85s ease-out;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.qv-ball-processed:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 0 20px rgba(15, 23, 42, 1);
+}
+
+.qv-ball-processed:active {
+  transform: translateY(3px) scale(0.95);
+}
+
+/* slide from cannon into queue line */
+@keyframes qv-slide-in {
+  0% {
+    transform: translateX(-80px) scale(0.7);
+    opacity: 0;
+  }
+  70% {
+    transform: translateX(10px) scale(1.08);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+}
+
+/* slide out of queue towards the right, fading */
+@keyframes qv-exit-right {
+  0% {
+    transform: translateX(0) scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(80px) scale(1.05);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(140px) scale(0.9);
+    opacity: 0;
+  }
+}
+
+
+/* drop from top with gravity-like bounce */
+@keyframes qv-drop-bounce {
+  0% {
+    transform: translateY(-70px) scale(0.7);
+    opacity: 0;
+  }
+  60% {
+    transform: translateY(0) scale(1.08);
+    opacity: 1;
+  }
+  80% {
+    transform: translateY(-14px) scale(0.96);
+  }
+  100% {
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------- Processed / trash area ---------- */
+
+.qv-processed-wrapper {
+  width: 220px;
+  height: 180px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.qv-trash {
+  width: 100%;
+  height: 130px;
+  padding: 16px;
+  border-radius: 26px;
+  border-top: 2px solid rgba(15, 23, 42, 0.9);
+  background: radial-gradient(circle at top, #020617, #020617 50%, #020617 80%);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  box-shadow: 0 0 25px rgba(15, 23, 42, 0.9);
+}
